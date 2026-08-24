@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12141a">
+<title>TV Tracker</title>
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/list-page.css">
+</head>
+<body>
+<header class="topbar">
+  <h1>Calendar</h1>
+</header>
+
+<main id="list" class="simple-list"></main>
+<p id="empty" class="empty" hidden>No episodes in this window.</p>
+
+<template id="row-template">
+  <a class="row-card" href="#">
+    <img class="poster" loading="lazy">
+    <div class="info">
+      <h2 class="title"></h2>
+      <p class="sub"></p>
+    </div>
+  </a>
+</template>
+
+<script src="/calendar.js"></script>
+<script src="/nav.js"></script>
+</body>
+</html>

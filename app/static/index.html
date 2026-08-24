@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12141a">
+<title>TV Tracker</title>
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+  <h1>Library <span id="badge" class="badge" hidden></span></h1>
+  <div class="controls">
+    <input id="search" type="search" placeholder="Search your library..." autocomplete="off">
+    <select id="sort">
+      <option value="recently_watched">Recently watched</option>
+      <option value="title">Title</option>
+      <option value="progress">Progress</option>
+      <option value="next_air_date">Next air date</option>
+    </select>
+    <label class="archived-toggle">
+      <input id="includeArchived" type="checkbox">
+      Show archived
+    </label>
+  </div>
+</header>
+
+<main id="grid" class="grid" aria-live="polite"></main>
+<p id="empty" class="empty" hidden>No shows match.</p>
+<template id="card-template">
+  <a class="card" href="#">
+    <div class="poster">
+      <img loading="lazy">
+      <span class="anime-badge" hidden>anime</span>
+    </div>
+    <div class="meta">
+      <h2 class="title"></h2>
+      <div class="progress-track"><div class="progress-fill"></div></div>
+      <p class="progress-label"></p>
+    </div>
+  </a>
+</template>
+
+<script src="/app.js"></script>
+<script src="/nav.js"></script>
+</body>
+</html>

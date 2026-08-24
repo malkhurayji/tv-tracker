@@ -1,0 +1,2 @@
+tvdb_show_id,export_season,export_episode,override_season,override_episode,note
+341685,1,1,3,1,"Merged show's own season/episode numbering must be remapped onto the canonical show's TMDB numbering -- otherwise it can silently clean-match the wrong episode if both happen to have e.g. a season 1 episode 1"

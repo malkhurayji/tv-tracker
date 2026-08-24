@@ -1,0 +1,90 @@
+.topbar h1 {
+  font-size: 1.1rem;
+  margin: 0 0 0.6rem;
+}
+
+#q {
+  width: 100%;
+  padding: 0.6rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+.section-label {
+  max-width: 700px;
+  margin: 1rem auto 0;
+  padding: 0 1rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-dim);
+}
+
+.results {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.result {
+  display: flex;
+  gap: 0.75rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.75rem;
+  align-items: flex-start;
+}
+
+.result .poster {
+  width: 60px;
+  aspect-ratio: 2/3;
+  object-fit: cover;
+  border-radius: 6px;
+  background: var(--track);
+  flex-shrink: 0;
+}
+
+.result .info {
+  flex: 1;
+  min-width: 0;
+}
+
+.result .title {
+  margin: 0 0 0.15rem;
+  font-size: 0.95rem;
+}
+
+.result .sub {
+  margin: 0 0 0.35rem;
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.result .overview {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.result .add-btn {
+  flex-shrink: 0;
+  align-self: center;
+}
+
+.result .add-btn:disabled {
+  opacity: 0.6;
+}

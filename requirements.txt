@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+pydantic
+passlib
+argon2-cffi
+itsdangerous
+python-multipart
+httpx
+pandas
+requests

@@ -1,0 +1,59 @@
+.login-body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 1rem;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 320px;
+  text-align: center;
+}
+
+.login-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  margin-bottom: 1rem;
+}
+
+.login-card h1 {
+  font-size: 1.3rem;
+  margin: 0 0 0.4rem;
+}
+
+.login-sub {
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  margin: 0 0 1.5rem;
+}
+
+#pinForm {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+#pin {
+  text-align: center;
+  font-size: 1.4rem;
+  letter-spacing: 0.3em;
+  padding: 0.7rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.login-submit {
+  padding: 0.7rem;
+  font-size: 0.95rem;
+}
+
+.login-error {
+  color: #e5484d;
+  font-size: 0.85rem;
+  margin-top: 1rem;
+}

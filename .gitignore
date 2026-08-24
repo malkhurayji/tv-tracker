@@ -1,0 +1,28 @@
+# secrets / config
+.env
+
+# personal data -- the actual GDPR export and everything derived from it.
+# Never publish these: raw/ has login tokens, device data, email; cache/ and
+# intermediate/ are pulled straight from raw/; the manual_* files encode one
+# specific person's show-identity decisions and mean nothing (or worse, are
+# actively wrong) applied to anyone else's export.
+import/raw/
+import/cache/
+import/intermediate/
+import/manual_overrides.csv
+import/manual_episode_overrides.csv
+import/manual_movie_additions.csv
+
+# the populated database -- 11 years of one person's watch history
+data/*.db
+
+# this instance's local CA cert -- paired with a private key that lives only
+# in the Docker volume on the machine that generated it; meaningless (and
+# potentially confusing) to anyone else
+caddy-root.crt
+
+# python / node
+.venv/
+__pycache__/
+*.pyc
+node_modules/

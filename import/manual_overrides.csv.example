@@ -1,0 +1,4 @@
+tvdb_show_id,decision,tmdb_id,merge_into_tvdb_id,note
+259379,resolve,6484,,"One Litre of Tears -- clean single TMDB match found via resolution_failures.md"
+348431,drop,,,"World Cup 2018 -- live sports event, no TMDB representation"
+341685,merge_into,,281249,"Tokyo Ghoul:re -- same real show as tvdb 281249, TMDB doesn't split it"

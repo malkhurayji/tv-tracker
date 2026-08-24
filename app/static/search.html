@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12141a">
+<title>TV Tracker</title>
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/search.css">
+</head>
+<body>
+<header class="topbar">
+  <a href="/" class="back">&larr; Library</a>
+  <h1>Search &amp; add</h1>
+  <input id="q" type="search" placeholder="Search shows and movies..." autocomplete="off">
+</header>
+
+<h2 id="sectionLabel" class="section-label">Recommended for you</h2>
+<main id="results" class="results"></main>
+<p id="empty" class="empty" hidden>No results.</p>
+<p id="loading" class="empty" hidden>Loading recommendations...</p>
+
+<template id="result-template">
+  <div class="result">
+    <img class="poster" loading="lazy">
+    <div class="info">
+      <h2 class="title"></h2>
+      <p class="sub"></p>
+      <p class="overview"></p>
+    </div>
+    <button class="btn add-btn"></button>
+  </div>
+</template>
+
+<script src="/search.js"></script>
+<script src="/nav.js"></script>
+</body>
+</html>

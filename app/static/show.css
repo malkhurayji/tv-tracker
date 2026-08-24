@@ -1,0 +1,153 @@
+.show-header {
+  padding: max(1rem, env(safe-area-inset-top)) 1rem 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.show-header-content {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.show-poster {
+  width: 100px;
+  aspect-ratio: 2/3;
+  object-fit: cover;
+  border-radius: var(--radius);
+  background: var(--track);
+  flex-shrink: 0;
+}
+
+.show-header-content h1 {
+  margin: 0 0 0.25rem;
+  font-size: 1.25rem;
+}
+
+.show-meta-line {
+  margin: 0 0 0.75rem;
+  color: var(--text-dim);
+  font-size: 0.85rem;
+}
+
+.show-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.seasons {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 0.5rem 1rem 3rem;
+}
+
+.season {
+  margin-top: 1.5rem;
+}
+
+.season-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+.season-header h2 {
+  font-size: 1rem;
+  margin: 0;
+}
+
+.episode-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.episode-row {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.episode-row:last-child { border-bottom: none; }
+
+.episode-row.watched .episode-title,
+.episode-row.watched .episode-number {
+  color: var(--text-dim);
+}
+
+.watched-toggle {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  background: transparent;
+  flex-shrink: 0;
+  cursor: pointer;
+  position: relative;
+}
+
+.watched-toggle.watched {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.watched-toggle.watched::after {
+  content: "\2713";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 0.85rem;
+}
+
+.episode-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.episode-number {
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.episode-title {
+  font-size: 0.9rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.air-date {
+  font-size: 0.72rem;
+  color: var(--text-dim);
+}
+
+.rewatch-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-dim);
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  flex-shrink: 0;
+}
+
+.rewatch-count {
+  font-size: 0.7rem;
+}

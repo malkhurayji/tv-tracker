@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12141a">
+<title>TV Tracker</title>
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/show.css">
+</head>
+<body>
+<header class="show-header">
+  <a href="/" class="back">&larr; Library</a>
+  <div class="show-header-content">
+    <img id="poster" class="show-poster" alt="">
+    <div>
+      <h1 id="showTitle"></h1>
+      <p id="showMeta" class="show-meta-line"></p>
+      <div class="show-actions">
+        <button id="markShowWatched" class="btn">Mark all watched</button>
+        <button id="toggleArchived" class="btn btn-ghost"></button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="seasons" class="seasons"></main>
+
+<template id="season-template">
+  <section class="season">
+    <header class="season-header">
+      <h2></h2>
+      <button class="btn btn-small mark-season-btn">Mark season watched</button>
+    </header>
+    <ol class="episode-list"></ol>
+  </section>
+</template>
+
+<template id="episode-template">
+  <li class="episode-row">
+    <button class="watched-toggle" aria-label="Toggle watched"></button>
+    <div class="episode-info">
+      <span class="episode-number"></span>
+      <span class="episode-title"></span>
+      <span class="air-date"></span>
+    </div>
+    <button class="rewatch-btn" hidden title="Log a rewatch">&#8635;<span class="rewatch-count"></span></button>
+  </li>
+</template>
+
+<script src="/show.js"></script>
+<script src="/nav.js"></script>
+</body>
+</html>

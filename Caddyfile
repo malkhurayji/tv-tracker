@@ -1,0 +1,13 @@
+{
+	local_certs
+	servers {
+		protocols h1 h2
+	}
+}
+
+:443 {
+	tls internal {
+		on_demand
+	}
+	reverse_proxy app:8000
+}
