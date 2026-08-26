@@ -27,7 +27,8 @@ python -m venv .venv
 ./.venv/Scripts/pip install -r requirements.txt      # Windows
 # .venv/bin/pip install -r requirements.txt           # macOS/Linux
 
-echo "TMDB_API_KEY=your_key_here" > .env
+cp .env.example .env
+# then edit .env and paste in your TMDB API key
 ```
 
 Unzip your TV Time export into `import/raw/` (this directory is gitignored

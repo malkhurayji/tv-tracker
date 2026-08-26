@@ -48,3 +48,7 @@ function render(items) {
 }
 
 load();
+
+// Visiting Calendar is the natural "I've seen what's new" moment -- clears
+// the badge shown on Library. Fire-and-forget; no need to block the page on it.
+fetch("/api/notifications/dismiss", { method: "POST" }).catch(() => {});

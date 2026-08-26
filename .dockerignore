@@ -1,0 +1,14 @@
+.git/
+.venv/
+__pycache__/
+*.pyc
+.env
+data/
+import/raw/
+import/cache/
+import/intermediate/
+import/manual_overrides.csv
+import/manual_episode_overrides.csv
+import/manual_movie_additions.csv
+caddy-root.crt
+node_modules/
