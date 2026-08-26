@@ -1,5 +1,6 @@
 import asyncio
 import os
+from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI, Request
@@ -11,7 +12,15 @@ from app.refresh import refresh_loop
 from app.routers import auth as auth_router
 from app.routers import calendar, library, notifications, recommendations, search, shows, stats, up_next
 
-app = FastAPI(title="TV Tracker")
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    if not os.environ.get("TVTRACKER_DISABLE_REFRESH_LOOP"):
+        asyncio.create_task(refresh_loop())
+    yield
+
+
+app = FastAPI(title="TV Tracker", lifespan=lifespan)
 
 PUBLIC_PATHS = {"/login.html", "/login.css", "/login.js", "/style.css", "/manifest.json", "/api/health"}
 PUBLIC_PREFIXES = ("/api/auth/", "/icons/")
@@ -43,13 +52,6 @@ app.include_router(calendar.router)
 app.include_router(notifications.router)
 app.include_router(stats.router)
 app.include_router(recommendations.router)
-
-
-@app.on_event("startup")
-async def start_refresh_loop():
-    if os.environ.get("TVTRACKER_DISABLE_REFRESH_LOOP"):
-        return
-    asyncio.create_task(refresh_loop())
 
 
 @app.get("/api/health")

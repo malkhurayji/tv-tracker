@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+
+      - name: Run tests
+        run: pytest tests/ -v
+
+  docker-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build app image
+        run: docker build -t tv-tracker-app .
+
+  # These two are intentionally not covered above:
+  #   - the import pipeline (stage1-4) needs a real TV Time GDPR export,
+  #     which is personal data and can't live in this repo or CI
+  #   - live TMDB-hitting endpoints (search, follow-show, recommendations,
+  #     the refresh job) are tested against mocked TMDB responses in
+  #     tests/test_search.py rather than the real API, so CI needs no key

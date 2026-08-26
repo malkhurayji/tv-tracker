@@ -26,3 +26,4 @@ caddy-root.crt
 __pycache__/
 *.pyc
 node_modules/
+.pytest_cache/

@@ -12,3 +12,7 @@ import/manual_episode_overrides.csv
 import/manual_movie_additions.csv
 caddy-root.crt
 node_modules/
+tests/
+.pytest_cache/
+requirements-dev.txt
+.github/

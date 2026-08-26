@@ -1,5 +1,7 @@
 # TV Tracker
 
+[![CI](https://github.com/malkhurayji/tv-tracker/actions/workflows/ci.yml/badge.svg)](https://github.com/malkhurayji/tv-tracker/actions/workflows/ci.yml)
+
 A self-hosted, single-user TV and movie tracker that imports a full TV Time
 GDPR data export into a local SQLite database, then replaces TV Time as your
 daily tracking tool going forward. Runs in Docker, reachable from your phone
@@ -138,6 +140,21 @@ loads and never shows an error either, this is almost always why.
 Open the site, then "Add to Home Screen" (iOS Safari) or use the install
 prompt (Android Chrome) -- the PWA manifest makes it installable like a
 native app.
+
+## Running tests
+
+```
+pip install -r requirements-dev.txt
+pytest tests/
+```
+
+Tests run against a fresh temp SQLite database (schema applied, no real
+data) and mock all TMDB calls -- no API key or network needed. They cover
+auth, the library/show-detail/mark-watched/rewatch/bulk-mark routes, stats,
+notifications, search & follow, and the trickiest import-parsing logic
+(Go-map strings, the µs-vs-s epoch timestamp mixup). They do *not* cover
+the import pipeline end-to-end, since that needs a real GDPR export --
+personal data that can't live in this repo or CI.
 
 ## What's dormant / not in the UI
 
